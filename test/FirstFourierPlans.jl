@@ -36,7 +36,7 @@ end
 
     # circular path with radius R
     # ḟ = 2π .* R .* (-sinpi(2ϕ), cospi(2ϕ))
-    # ∫ ḟ⋅θ dϕ = 2π * R
+    # ḟ⋅θ = 2π * R^2 (constant in ϕ), so ∫ ḟ⋅θ dϕ = 2π * R^2 is exact
     R = 0.75
     f(ϕ) = R .* (cospi(2ϕ), sinpi(2ϕ))
 

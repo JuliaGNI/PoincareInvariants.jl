@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 project follows [Semantic Versioning](https://semver.org/) — with the usual 0.x convention that
 a **minor** version bump may contain breaking changes.
 
+## [Unreleased] — targeting 0.5.4
+
+### Fixed
+
+- The circular-path comment in `test/FirstFourierPlans.jl` now states
+  `ḟ⋅θ = 2π * R^2 (constant in ϕ), so ∫ ḟ⋅θ dϕ = 2π * R^2 is exact`, matching `I = 2π * R^2`
+  rather than `2π * R` (which omits a factor of `R`). Nothing in `src/` or in the test code or
+  assertions changes, so a reader of the test no longer sees a comment that contradicts the tested
+  value. `scripts/verify_first_fourier_integral.jl` holds the analytic and numerical verification
+  of this integral, including failing controls for `2π * R` and for an exact one-form.
+
 ## [0.5.3] — 2026-11-15
 
 ### Changed
