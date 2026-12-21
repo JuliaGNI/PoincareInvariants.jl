@@ -8,6 +8,10 @@ a **minor** version bump may contain breaking changes.
 
 ## [Unreleased] — targeting 0.5.4
 
+### Changed
+
+- Added `test/quality/explicit_imports.jl` in `core` to run `ExplicitImports.test_explicit_imports` on `PoincareInvariants` and `PoincareInvariantsMakieExt`, with `ExplicitImports` added to `test/Project.toml`, and removed the unused `GeometricSolution` and `@argcheck` imports from `src/PoincareInvariants.jl` and `src/SecondChebyshevPlans.jl`.
+
 ### Fixed
 
 - The circular-path comment in `test/FirstFourierPlans.jl` now states

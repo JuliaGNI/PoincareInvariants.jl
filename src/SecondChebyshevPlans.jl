@@ -8,7 +8,7 @@ module SecondChebyshevPlans
 
 import ..PoincareInvariants: compute!, getpoints, getpointspec
 
-using ..PoincareInvariants: SecondPoincareInvariant, @argcheck
+using ..PoincareInvariants: SecondPoincareInvariant
 
 using LinearAlgebra
 
