@@ -14,11 +14,13 @@ using LinearAlgebra: dot
 using Printf: @printf
 
 function verify_first_fourier_integral(; radii = (0.75, 2.3), n = 1000, h = 1e-6)
-    isempty(radii) && throw(ArgumentError("radii must be non-empty"))
-    all(R -> isfinite(R) && R > 0 && R != 1, radii) ||
+    radii_vec = collect(radii)
+    isempty(radii_vec) && throw(ArgumentError("radii must be non-empty"))
+    all(R -> isfinite(R) && R > 0 && R != 1, radii_vec) ||
         throw(ArgumentError("all radii must be finite, positive, and != 1"))
     n >= 1 || throw(ArgumentError("n must be >= 1"))
-    (isfinite(h) && h > 0) || throw(ArgumentError("h must be finite and positive"))
+    (isfinite(h) && 1e-12 <= h <= 1e-3) ||
+        throw(ArgumentError("h must be finite with 1e-12 <= h <= 1e-3"))
 
     θ(z) = (-z[2], z[1])
     θ_exact(z) = (z[1], z[2])   # exact form d(‖z‖²/2), whose loop integral vanishes
@@ -26,7 +28,7 @@ function verify_first_fourier_integral(; radii = (0.75, 2.3), n = 1000, h = 1e-6
     ϕs = range(0.0, 1.0; length = n + 1)[1:n]
     allpass = true
 
-    for R in radii
+    for R in radii_vec
         f(ϕ) = (R * cospi(2 * ϕ), R * sinpi(2 * ϕ))
         ḟ(ϕ) = (2π * R * (-sinpi(2 * ϕ)), 2π * R * cospi(2 * ϕ))
 
