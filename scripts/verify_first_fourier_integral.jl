@@ -14,6 +14,12 @@ using LinearAlgebra: dot
 using Printf: @printf
 
 function verify_first_fourier_integral(; radii = (0.75, 2.3), n = 1000, h = 1e-6)
+    isempty(radii) && throw(ArgumentError("radii must be non-empty"))
+    all(R -> isfinite(R) && R > 0 && R != 1, radii) ||
+        throw(ArgumentError("all radii must be finite, positive, and != 1"))
+    n >= 1 || throw(ArgumentError("n must be >= 1"))
+    (isfinite(h) && h > 0) || throw(ArgumentError("h must be finite and positive"))
+
     θ(z) = (-z[2], z[1])
     θ_exact(z) = (z[1], z[2])   # exact form d(‖z‖²/2), whose loop integral vanishes
 
