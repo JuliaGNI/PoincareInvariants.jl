@@ -21,7 +21,7 @@ export canonical_one_form!, CanonicalSymplecticMatrix
 
 using GeometricEquations: EnsembleProblem, ODE, HODE, PODE, IODE, LODE,
                           equation, timespan, timestep, parameters
-using GeometricSolutions: EnsembleSolution, GeometricSolution, nsamples, ntime
+using GeometricSolutions: EnsembleSolution, nsamples, ntime
 
 export PIEnsembleProblem
 
