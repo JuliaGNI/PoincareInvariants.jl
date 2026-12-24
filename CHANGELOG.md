@@ -11,6 +11,11 @@ a **minor** version bump may contain breaking changes.
 ### Changed
 
 - Added `test/quality/explicit_imports.jl` in `core` to run `ExplicitImports.test_explicit_imports` on `PoincareInvariants` and `PoincareInvariantsMakieExt`, with `ExplicitImports` added to `test/Project.toml`, and removed the unused `GeometricSolution` and `@argcheck` imports from `src/PoincareInvariants.jl` and `src/SecondChebyshevPlans.jl`.
+- Compat: `GeometricSolutions` from `"0.6.6, 0.7"` to `"0.6.6, 0.7, 0.8"`. The breaking change of
+  GeometricSolutions 0.8, the removal of the type parameter `N` of `TimeSeries`, does not reach the
+  package: it names no `TimeSeries` type and reads the number of steps through `ntime`. No result
+  changes. The test environment still resolves GeometricSolutions 0.7, because no release of
+  GeometricIntegrators or GeometricProblems that it allows accepts 0.8.
 
 ### Fixed
 
