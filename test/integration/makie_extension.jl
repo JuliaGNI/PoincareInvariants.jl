@@ -12,15 +12,13 @@ init1 = ϕ -> (0.5 * sinpi(2ϕ), 0.5 * cospi(2ϕ))
 init2 = (x, y) -> (x - 0.5, y - 0.5)
 
 pi1 = CanonicalFirstPI{Float64, 2}(50)
-ens1 = PIEnsembleProblem(probh, pi1, init1)
-sol1 = integrate(ens1, PartitionedGauss(1))
+sol1 = integrate(PIEnsembleProblem(probh, pi1, init1), PartitionedGauss(1))
 
 pi2 = CanonicalSecondPI{Float64, 2}(100)
 sol2 = integrate(PIEnsembleProblem(probh, pi2, init2), PartitionedGauss(1))
 
 grid = CanonicalSecondPI{Float64, 2}((7, 7), SecondFinDiffPlan)
-ensg = PIEnsembleProblem(probh, grid, init2)
-solg = integrate(ensg, PartitionedGauss(1))
+solg = integrate(PIEnsembleProblem(probh, grid, init2), PartitionedGauss(1))
 
 @testset "invariant error plots" begin
     @test plot_invariant(pi1, sol1) isa Figure
