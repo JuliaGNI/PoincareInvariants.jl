@@ -1,0 +1,1 @@
+- **Support subsampled `EnsembleSolution`s in `compute!` and Makie plotting.** `compute!`, `saved_times`, and `timeslices` now iterate over `0:nstore(sol[1])` rather than `0:ntime(sol[1])`, preventing `BoundsError` when a solution stores every `step`-th state.
