@@ -4,16 +4,16 @@ using Makie
 using PoincareInvariants
 using PoincareInvariants: FirstPoincareInvariant, SecondPoincareInvariant,
                           AbstractPoincareInvariant, compute!, getpointspec
-using GeometricSolutions: EnsembleSolution, nsamples, ntime
+using GeometricSolutions: EnsembleSolution, nsamples, nstore
 
 # shared 3D view for the advected curve/surface plots
 const VIEW3 = (; azimuth = 1.775π, elevation = π / 8, aspect = (1, 1, 1.6))
 
-saved_times(sol) = [sol[1].t[n] for n in 0:ntime(sol[1])]
+saved_times(sol) = [sol[1].t[n] for n in 0:nstore(sol[1])]
 relerr(Is) = (Is .- Is[1]) ./ Is[1]
 
 # `nsteps` evenly-spaced saved time indices (0-based)
-timeslices(sol, nsteps) = round.(Int, range(0, ntime(sol[1]), length = nsteps))
+timeslices(sol, nsteps) = round.(Int, range(0, nstore(sol[1]), length = nsteps))
 
 # 2D phase space points of every ensemble member at saved time index n; works for both
 # canonical (q, p) solutions and noncanonical solutions where the phase point is q

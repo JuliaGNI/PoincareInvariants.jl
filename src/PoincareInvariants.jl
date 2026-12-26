@@ -21,7 +21,7 @@ export canonical_one_form!, CanonicalSymplecticMatrix
 
 using GeometricEquations: EnsembleProblem, ODE, HODE, PODE, IODE, LODE,
                           equation, timespan, timestep, parameters
-using GeometricSolutions: EnsembleSolution, nsamples, ntime
+using GeometricSolutions: EnsembleSolution, nsamples, nstore
 
 export PIEnsembleProblem
 
@@ -400,7 +400,7 @@ function compute!(
     # assumes the time grid is the same for all ensemble members
     m1 = sol[1]
     hasp = hasproperty(m1, :p)
-    map(0:ntime(m1)) do i
+    map(0:nstore(m1)) do i
         for j in 1:n
             m = sol[j]
             q = m.q[i]
