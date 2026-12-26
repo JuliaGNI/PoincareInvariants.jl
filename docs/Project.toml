@@ -8,5 +8,11 @@ GeometricSolutions = "7843afe4-64f4-4df4-9231-049495c56661"
 PoincareInvariants = "26663084-47d3-540f-bd97-40ca743aafa4"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 
+[compat]
+CairoMakie = "0.15"
+Documenter = "1"
+GeometricIntegrators = "0.22"
+GeometricProblems = "0.11"
+
 [sources]
 PoincareInvariants = {path = ".."}

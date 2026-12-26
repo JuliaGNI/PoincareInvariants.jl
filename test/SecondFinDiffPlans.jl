@@ -1,4 +1,5 @@
 using PoincareInvariants.SecondFinDiffPlans
+using SafeTestsets
 
 @safetestset "getpoints, getpointspec and getpointnum" begin
     using PoincareInvariants
