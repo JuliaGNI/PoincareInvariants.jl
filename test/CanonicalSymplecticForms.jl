@@ -1,3 +1,5 @@
+using SafeTestsets
+
 @safetestset "canonical_one_form!" begin
     using PoincareInvariants: canonical_one_form!
     using LinearAlgebra: dot

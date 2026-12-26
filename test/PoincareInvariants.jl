@@ -1,3 +1,5 @@
+using SafeTestsets
+
 @safetestset "Properties and Basic Interface" begin
     @safetestset "FirstPoincareInvariant" begin
         using PoincareInvariants
