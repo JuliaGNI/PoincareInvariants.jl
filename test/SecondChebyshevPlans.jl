@@ -1,4 +1,5 @@
 using PoincareInvariants.SecondChebyshevPlans
+using SafeTestsets
 
 @safetestset "Differentiation" begin
     using ..SecondChebyshevPlans: DiffPlan, differentiate!
