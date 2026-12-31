@@ -46,7 +46,12 @@ pts = getpoints(ϕ -> (r * sinpi(2ϕ), r * cospi(2ϕ)), pinv)
 I1 = compute!(pinv, pts)  # ≈ π * r^2
 ```
 
-Track conservation along a numerical trajectory with `GeometricIntegrators.jl` and `GeometricProblems.jl`, and plot the relative error with `CairoMakie`:
+Track conservation along a numerical trajectory with `GeometricIntegrators.jl` and `GeometricProblems.jl`, and plot the relative error with `CairoMakie`. Install the example dependencies first:
+
+```julia
+using Pkg
+Pkg.add(["GeometricIntegrators", "GeometricProblems", "CairoMakie"])
+```
 
 ```julia
 using PoincareInvariants
