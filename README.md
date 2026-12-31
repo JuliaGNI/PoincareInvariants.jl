@@ -75,7 +75,7 @@ Full documentation is hosted online in [stable](https://juliagni.github.io/Poinc
 - **Tutorial**: end-to-end canonical and noncanonical workflows with `PIEnsembleProblem`.
 - **Theory**: mathematical definitions of the first and second Poincaré integral invariants.
 - **Implementation**: spectral Fourier and Chebyshev/Padua plans and finite-difference alternatives.
-- **Convergence**: accuracy comparisons across numerical plans.
+- **Convergence**: accuracy of the spectral plans with increasing sample counts under loop and surface deformation.
 - **Examples**: harmonic oscillator, pendulum, massless charged particle, and Lotka-Volterra systems.
 - **Reference**: complete API documentation.
 
